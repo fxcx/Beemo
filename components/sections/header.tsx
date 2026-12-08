@@ -15,14 +15,14 @@ export function Header({ homePrefix = "" }: { homePrefix?: string }) {
         </a>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Navegación principal">
-          {mainNavigation.filter((item) => item.label !== "Pedir presupuesto").map((item) => (
+          {mainNavigation.filter((item) => item.label !== "Solicitar presupuesto").map((item) => (
             <Link className="nav-link" href={homeHref(item.href)} key={item.href}>{item.label}</Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
           <a href={homeHref("#presupuesto")} className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-black sm:inline-flex">
-            Pedir presupuesto
+            Solicitar presupuesto
           </a>
           <MobileNav homePrefix={homePrefix} />
         </div>

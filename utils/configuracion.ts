@@ -5,7 +5,7 @@ export const configuracion = {
   nameCompany: "Beemo",
   legalCompanyName,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  seoDescription: "Desarrollo de software a medida, aplicaciones web y móviles, automatización y soluciones de inteligencia artificial para empresas.",
+  seoDescription: "Gestión de campañas de Google Ads y desarrollo de páginas web orientadas a conversiones para captar clientes. También creamos software a medida y soluciones de inteligencia artificial.",
   email: "Contacto@Beemo.com.ar",
   location: "Plar, Buenos Aires, Argentina.",
   allyName: "Beemo AI",

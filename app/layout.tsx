@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(configuracion.siteUrl),
   title: {
-    default: `${configuracion.nameCompany} | Software a medida para empresas`,
+    default: `${configuracion.nameCompany} | Google Ads y desarrollo web para captar clientes`,
     template: `%s | ${configuracion.nameCompany}`,
   },
   description: configuracion.seoDescription,
@@ -15,12 +15,12 @@ export const metadata: Metadata = {
     locale: "es_AR",
     url: "/",
     siteName: configuracion.nameCompany,
-    title: `${configuracion.nameCompany} | Software a medida para empresas`,
+    title: `${configuracion.nameCompany} | Google Ads y desarrollo web para captar clientes`,
     description: configuracion.seoDescription,
   },
   twitter: {
     card: "summary",
-    title: `${configuracion.nameCompany} | Software a medida para empresas`,
+    title: `${configuracion.nameCompany} | Google Ads y desarrollo web para captar clientes`,
     description: configuracion.seoDescription,
   },
   robots: { index: true, follow: true },

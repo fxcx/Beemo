@@ -8,8 +8,8 @@ export function Services() {
       <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl">
           <p className="eyebrow">/ Qué hacemos</p>
-          <h2 className="mt-4 font-display text-[clamp(2.3rem,5vw,4.4rem)] font-semibold leading-[0.98] tracking-[-0.055em]">Soluciones digitales, <span className="text-muted">de punta a punta</span></h2>
-          <p className="mt-6 text-base leading-7 text-muted sm:text-lg">Desde el relevamiento inicial hasta el desarrollo, implementación y crecimiento digital de tu empresa.</p>
+          <h2 className="mt-4 font-display text-[clamp(2.3rem,5vw,4.4rem)] font-semibold leading-[0.98] tracking-[-0.055em]">Más clientes y tecnología, <span className="text-muted">para hacer crecer tu negocio</span></h2>
+          <p className="mt-6 text-base leading-7 text-muted sm:text-lg">Priorizamos la captación con Google Ads y desarrollo web. También creamos sistemas a medida y soluciones de inteligencia artificial.</p>
         </div>
 
         <nav aria-label="Categorías de servicios" className="mt-8 flex flex-wrap gap-x-6 border-y border-line py-2 text-sm font-semibold">
@@ -17,13 +17,13 @@ export function Services() {
         </nav>
 
         {serviceCategories.map((category, index) => {
-          const visibleServices = category.services.filter((service) => service.visible !== false);
+          const visibleServices = category.services.filter((service) => service.visible !== false && service.showInCategory !== false);
           if (!visibleServices.length) return null;
 
           return (
             <section key={category.id} id={category.id} className={index === 0 ? "mt-12 scroll-mt-28" : "mt-16 scroll-mt-28 border-t border-line pt-12 sm:mt-20 sm:pt-14"}>
               <div className="max-w-2xl">
-                <p className="eyebrow">{category.id === "software" ? "/ Tecnología" : "/ Nuevas oportunidades"}</p>
+                <p className="eyebrow">{category.id === "software" ? "/ Tecnología" : "/ Captación de clientes"}</p>
                 <h3 className="mt-3 font-display text-3xl font-semibold tracking-[-0.045em] sm:text-4xl">{category.title}</h3>
                 <p className="mt-3 text-base leading-7 text-muted">{category.description}</p>
                 {category.intro ? <p className="mt-4 text-sm leading-6 text-muted sm:text-base">{category.intro}</p> : null}

@@ -28,6 +28,8 @@ export type Service = {
   icon: IconName;
   featured?: boolean;
   visible?: boolean;
+  includeInQuote?: boolean;
+  showInCategory?: boolean;
   detailIntro?: string;
   detailBullets?: string[];
   note?: string;
@@ -70,13 +72,16 @@ export const getQuoteProjectType = (service: Service) => service.quoteProjectTyp
 export const clients: string[] = siteContent.clients;
 export const aboutTabs = siteContent.aboutTabs;
 export const processSteps = siteContent.processSteps;
-export const quoteProjectTypes = [
-  ...services.map((service) => ({
+const projectTypeOptions = [
+  ...services.filter((service) => service.includeInQuote !== false).map((service) => ({
     label: getQuoteProjectType(service),
     sub: service.short,
   })),
   ...siteContent.quoteProjectTypes,
 ];
+export const quoteProjectTypes = Array.from(
+  new Map(projectTypeOptions.map((option) => [option.label, option])).values(),
+);
 export const quoteDeadlines = siteContent.quoteDeadlines;
 export const heroContent = siteContent.hero;
 export const companyContent = siteContent.company;

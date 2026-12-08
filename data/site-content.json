@@ -1,9 +1,63 @@
 {
   "serviceCategories": [
     {
+      "id": "digital-growth",
+      "title": "Google Ads y desarrollo web",
+      "description": "Conectamos campañas de búsqueda con páginas web pensadas para convertir visitas en consultas comerciales.",
+      "intro": "Planificamos campañas, investigamos palabras clave y desarrollamos landing pages con formularios o WhatsApp. Medimos las conversiones para entender qué funciona y optimizar el camino desde la búsqueda hasta el contacto.",
+      "services": [
+        {
+          "id": "landing-google",
+          "slug": "landing-page-google",
+          "demoVideoUrl": "",
+          "quoteProjectType": "Google Ads + desarrollo web",
+          "tag": "Servicio principal · Captación de clientes",
+          "title": "Google Ads + desarrollo web",
+          "short": "Atraé búsquedas relevantes y convertí visitas en nuevas consultas con campañas y páginas pensadas en conjunto.",
+          "description": "Combinamos gestión de campañas de Google Ads con landing pages y páginas web orientadas a conversiones. Definimos objetivos, investigamos palabras clave, configuramos medición y acompañamos la optimización para que puedas tomar decisiones con información clara.",
+          "bullets": ["Planificación de campañas", "Investigación de palabras clave", "Gestión y optimización de Google Ads", "Landing pages orientadas a conversiones", "WhatsApp y formularios de contacto", "Medición de conversiones"],
+          "detailIntro": "Una estrategia integrada para que tu negocio aparezca cuando las personas buscan lo que ofrecés y tengan un camino claro para consultarte.",
+          "detailBullets": ["Definición de objetivos y alcance", "Investigación de palabras clave", "Planificación y configuración de campañas", "Administración y optimización de Google Ads", "Desarrollo de landing pages y páginas web responsive", "Integración con WhatsApp y formularios de contacto", "Configuración de medición de conversiones", "Seguimiento de campañas y oportunidades de mejora", "Configuración del Perfil de Negocio de Google cuando corresponde"],
+          "icon": "megaphone",
+          "featured": true,
+          "seoTitle": "Agencia Google Ads y desarrollo web para empresas",
+          "seoDescription": "Gestionamos campañas de Google Ads y desarrollamos landing pages orientadas a conversiones para ayudar a empresas a generar consultas y captar clientes."
+        },
+        {
+          "id": "contenido-meta-ads",
+          "slug": "contenido-meta-ads",
+          "demoVideoUrl": "",
+          "tag": "Captación digital",
+          "title": "Contenido y campañas Meta Ads",
+          "short": "Contenido y publicidad en redes sociales para ampliar la presencia de tu marca.",
+          "description": "Creamos contenido para tu marca y gestionamos campañas publicitarias en Meta Ads para llegar a nuevos clientes y generar consultas.",
+          "bullets": ["Estrategia de contenidos", "Creación de piezas", "Copys", "Campañas Meta Ads", "Segmentación de audiencias", "Optimización de campañas"],
+          "detailIntro": "Creamos contenido para tu marca y campañas para convertir visibilidad en oportunidades comerciales.",
+          "detailBullets": ["Estrategia básica de contenidos", "Calendario de publicaciones", "Diseño de piezas", "Adaptación de contenidos para redes", "Redacción de copys", "Llamados a la acción", "Creatividades para campañas", "Configuración de Meta Ads", "Segmentación", "Gestión y optimización", "Seguimiento de resultados", "Informe de campañas"],
+          "note": "La inversión publicitaria destinada a Meta Ads no está incluida en el servicio de gestión.",
+          "icon": "megaphone",
+          "seoTitle": "Contenido y gestión de campañas Meta Ads",
+          "seoDescription": "Creamos contenido para redes y gestionamos campañas Meta Ads en Facebook e Instagram para generar consultas y nuevas oportunidades comerciales."
+        },
+        {
+          "id": "presencia-digital-captacion",
+          "slug": "presencia-digital-captacion",
+          "demoVideoUrl": "",
+          "tag": "Estrategia digital",
+          "title": "Presencia Digital + Captación",
+          "short": "Todo lo que necesitás para comenzar a generar presencia y oportunidades online.",
+          "description": "Landing page, presencia en Google, contenido para redes y campañas publicitarias integradas en una única estrategia digital.",
+          "bullets": ["Landing page", "Perfil de Negocio de Google", "Contenido para redes", "Campañas publicitarias"],
+          "icon": "rocket",
+          "visible": false
+        }
+      ]
+    },
+    {
       "id": "software",
-      "title": "Soluciones de software",
-      "description": "Tecnología adaptada a los procesos y necesidades de tu empresa.",
+      "title": "Sistemas de software a medida",
+      "description": "Desarrollamos herramientas adaptadas a los procesos y necesidades de empresas, instituciones y organizaciones.",
+      "intro": "Sistemas de gestión, plataformas administrativas e integraciones para resolver necesidades específicas y acompañar la operación de cada organización.",
       "services": [
         {
           "id": "consultoria",
@@ -35,6 +89,8 @@
           "id": "contabilidad",
           "slug": "sistemas-de-contabilidad",
           "demoVideoUrl": "",
+          "includeInQuote": false,
+          "showInCategory": false,
           "tag": "Contabilidad",
           "title": "Sistemas de Contabilidad",
           "short": "Automatizá la contabilidad de tu empresa con sistemas claros y adaptados a la normativa.",
@@ -48,6 +104,7 @@
           "id": "software",
           "slug": "software-a-medida",
           "demoVideoUrl": "",
+          "includeInQuote": false,
           "quoteProjectType": "Software a medida",
           "tag": "Desarrollo",
           "title": "Software a Medida",
@@ -62,6 +119,7 @@
           "id": "mantenimiento",
           "slug": "mantenimiento-de-software",
           "demoVideoUrl": "",
+          "showInCategory": false,
           "tag": "Soporte",
           "title": "Mantenimiento de Software",
           "short": "Mantenemos tus sistemas vigentes frente a cambios tecnológicos, legales y operativos.",
@@ -75,6 +133,7 @@
           "id": "educativo",
           "slug": "sistemas-educativos",
           "demoVideoUrl": "",
+          "showInCategory": false,
           "tag": "Educación",
           "title": "Sistemas Educativos Institucionales",
           "short": "Plataformas digitales para instituciones educativas: alumnos, docentes y gestión académica.",
@@ -91,65 +150,13 @@
           "quoteProjectType": "Agentes de IA",
           "tag": "Nuevo · Inteligencia Artificial",
           "title": "Agentes de IA a medida",
-          "short": "Desde un asistente conversacional que atiende a tus clientes 24/7 hasta un promotor virtual que prospecta, califica y pre-aprueba de forma autónoma, integrado a tus sistemas de gestión.",
-          "description": "Desde un asistente conversacional que atiende a tus clientes 24/7 hasta un promotor virtual que prospecta, califica y pre-aprueba de forma autónoma, integrado a tus sistemas de gestión.",
-          "bullets": ["Atención conversacional 24/7", "Análisis de riesgo en segundos", "Integrado a tu back-office", "Deriva los casos complejos al equipo"],
+          "short": "Asistentes conversacionales y automatizaciones integradas para atender consultas y reducir tareas repetitivas.",
+          "description": "Diseñamos chatbots y agentes de inteligencia artificial para responder consultas, automatizar procesos comerciales e integrarse con los sistemas existentes de cada negocio.",
+          "bullets": ["Chatbots para atención al cliente", "Asistentes conversacionales con IA", "Automatización de consultas y tareas repetitivas", "Integración con sistemas existentes"],
           "icon": "ai",
-          "featured": true,
           "partnerNote": "Servicio desarrollado en alianza con Chamba AI",
           "seoTitle": "Agentes de IA para empresas",
-          "seoDescription": "Diseñamos agentes de inteligencia artificial conectados con los procesos y sistemas de gestión de tu empresa."
-        }
-      ]
-    },
-    {
-      "id": "digital-growth",
-      "title": "Presencia y crecimiento digital",
-      "description": "Hacemos que tu negocio tenga presencia online, sea encontrado y genere nuevas oportunidades.",
-      "intro": "Tu negocio también necesita una estrategia digital. Creamos la presencia online, el contenido y las campañas necesarias para que tus clientes puedan encontrarte, conocerte y contactarte.",
-      "services": [
-        {
-          "id": "landing-google",
-          "slug": "landing-page-google",
-          "demoVideoUrl": "",
-          "tag": "Presencia digital",
-          "title": "Landing Page + Google",
-          "short": "Tu negocio online, listo para ser encontrado.",
-          "description": "Creamos una landing page profesional y optimizada para celulares, junto con la configuración de tu Perfil de Negocio de Google para mejorar tu presencia en Google Search y Google Maps.",
-          "bullets": ["Landing page responsive", "Botón de WhatsApp", "Formulario de contacto", "SEO básico", "Perfil de Negocio de Google", "Ubicación en Google Maps"],
-          "detailIntro": "Una presencia digital profesional para que tus clientes puedan encontrarte y contactarte.",
-          "detailBullets": ["Landing page profesional", "Diseño responsive", "Información de servicios/productos", "Botón de WhatsApp", "Formulario de contacto", "Integración con redes sociales", "SEO básico", "Publicación del sitio", "Configuración del Perfil de Negocio de Google", "Datos comerciales", "Horarios", "Categorías", "Servicios", "Ubicación", "Enlaces de contacto"],
-          "icon": "globe2",
-          "seoTitle": "Landing Page y Perfil de Negocio de Google",
-          "seoDescription": "Creamos landing pages profesionales y configuramos tu Perfil de Negocio de Google para mejorar tu presencia en búsquedas y Google Maps."
-        },
-        {
-          "id": "contenido-meta-ads",
-          "slug": "contenido-meta-ads",
-          "demoVideoUrl": "",
-          "tag": "Captación digital",
-          "title": "CRM + Meta Ads",
-          "short": "Redes sociales centralizadas. Publicidad que llega.",
-          "description": "Creamos contenido para tu marca y gestionamos campañas publicitarias en Meta Ads para llegar a nuevos clientes y generar consultas.",
-          "bullets": ["Estrategia de contenidos", "Creación de piezas", "Copys", "Campañas Meta Ads", "Segmentación de audiencias", "Optimización de campañas"],
-          "detailIntro": "Creamos contenido para tu marca y campañas para convertir visibilidad en oportunidades comerciales.",
-          "detailBullets": ["Estrategia básica de contenidos", "Calendario de publicaciones", "Diseño de piezas", "Adaptación de contenidos para redes", "Redacción de copys", "Llamados a la acción", "Creatividades para campañas", "Configuración de Meta Ads", "Segmentación", "Gestión y optimización", "Seguimiento de resultados", "Informe de campañas"],
-          "note": "La inversión publicitaria destinada a Meta Ads no está incluida en el servicio de gestión.",
-          "icon": "megaphone",
-          "seoTitle": "Contenido y gestión de campañas Meta Ads",
-          "seoDescription": "Creamos contenido para redes y gestionamos campañas Meta Ads en Facebook e Instagram para generar consultas y nuevas oportunidades comerciales."
-        },
-        {
-          "id": "presencia-digital-captacion",
-          "slug": "presencia-digital-captacion",
-          "demoVideoUrl": "",
-          "tag": "Estrategia digital",
-          "title": "Presencia Digital + Captación",
-          "short": "Todo lo que necesitás para comenzar a generar presencia y oportunidades online.",
-          "description": "Landing page, presencia en Google, contenido para redes y campañas publicitarias integradas en una única estrategia digital.",
-          "bullets": ["Landing page", "Perfil de Negocio de Google", "Contenido para redes", "Campañas publicitarias"],
-          "icon": "rocket",
-          "visible": false
+          "seoDescription": "Diseñamos chatbots y agentes de inteligencia artificial para atención al cliente, automatización de procesos e integración con sistemas de empresas."
         }
       ]
     }
@@ -160,19 +167,19 @@
       "id": "nosotros",
       "label": "Nosotros",
       "title": "Más de 20 años generando soluciones",
-      "body": "Somos una empresa argentina dedicada al desarrollo de soluciones de software con tecnologías de punta, ofreciendo herramientas innovadoras para distintos tipos de pymes y empresas."
+      "body": "Somos una empresa tecnológica argentina. Ayudamos a negocios a generar nuevas consultas con Google Ads y desarrollo web, y creamos sistemas de software a medida y soluciones de inteligencia artificial."
     },
     {
       "id": "mision",
       "label": "Misión & Visión",
       "title": "Acompañar la evolución del negocio",
-      "body": "Diseñamos soluciones que acompañan los cambios del mundo de las empresas y buscamos posicionarnos como referente regional por calidad, confiabilidad y flexibilidad."
+      "body": "Acompañamos a empresas e instituciones con tecnología útil: desde campañas y páginas web enfocadas en captar clientes hasta sistemas que se adaptan a procesos reales."
     },
     {
       "id": "metodologia",
       "label": "Metodología",
       "title": "Proceso con entregables definidos",
-      "body": "Trabajamos con análisis, diseño, desarrollo e implementación en etapas claras, con foco en usabilidad, eficiencia operacional, seguridad y tecnologías modernas."
+      "body": "Entendemos los objetivos, definimos el alcance y trabajamos por etapas. Para campañas y sitios web, acordamos qué medir y revisamos oportunidades de mejora."
     },
     {
       "id": "valores",
@@ -184,44 +191,45 @@
   "processSteps": [
     {
       "number": "01",
-      "title": "Análisis y Relevamiento",
-      "description": "Entrevistamos a usuarios, IT y gestión. Recopilamos datos cuantitativos y cualitativos para entender qué necesitás de verdad."
+      "title": "Objetivos y oportunidades",
+      "description": "Entendemos tu negocio, los servicios que querés promover y qué buscan tus potenciales clientes."
     },
     {
       "number": "02",
-      "title": "Propuestas e Ideas",
-      "description": "Definimos requisitos y diseñamos la solución: usabilidad, eficiencia operacional, seguridad y tecnologías modernas."
+      "title": "Estrategia y experiencia",
+      "description": "Definimos campañas, palabras clave, contenido y una página clara para facilitar el contacto."
     },
     {
       "number": "03",
-      "title": "Implementación",
-      "description": "Desarrollo, pruebas, puesta en marcha y mantenimiento. Cada fase con entregables y acompañamiento."
+      "title": "Publicación y optimización",
+      "description": "Ponemos en marcha la solución, medimos conversiones y revisamos cómo mejorarla con el tiempo."
     }
   ],
   "quoteProjectTypes": [
+    { "label": "Google Ads + desarrollo web", "sub": "Campañas y páginas orientadas a generar consultas" },
     { "label": "Sitio web", "sub": "Institucional, corporativo o autoadministrable" },
     { "label": "Otro proyecto", "sub": "Consultoría o solución específica" }
   ],
   "quoteDeadlines": ["Lo antes posible", "1–3 meses", "3–6 meses", "+6 meses", "Todavía no lo sé"],
   "hero": {
-    "experienceLabel": "Tecnologías modernas",
-    "titlePrefix": "Desarrollo de sistemas",
-    "titleHighlight": "a medida",
-    "titleSuffix": "para tu empresa",
-    "description": "Análisis, software, apps y mantenimiento. Tecnología de punta, criterio y acompañamiento para convertir procesos reales en soluciones que funcionan.",
-    "quoteCta": "Pedí tu presupuesto",
-    "servicesCta": "Ver servicios",
-    "aiLabel": "Agentes de IA",
-    "newServiceLabel": "nuevo servicio",
+    "experienceLabel": "Google Ads · Desarrollo web · Medición",
+    "titlePrefix": "Google Ads y páginas web",
+    "titleHighlight": "para conseguir",
+    "titleSuffix": "más clientes",
+    "description": "Combinamos publicidad en Google, desarrollo web orientado a conversiones y medición de resultados para ayudar a tu negocio a generar nuevas oportunidades comerciales.",
+    "quoteCta": "Quiero conseguir más clientes",
+    "servicesCta": "Conocer servicios",
+    "aiLabel": "Captación digital",
+    "newServiceLabel": "estrategia medible",
     "terminalLines": [
-      "beemo://solución-a-medida",
-      "analizar(tus_procesos)",
-      "diseñar(la_solución)",
-      "desarrollar + publicar",
-      "integrar(IA)",
-      "mantener(vigente)"
+      "beemo://captación-digital",
+      "investigar(palabras_clave)",
+      "planificar(campañas)",
+      "crear(landing_pages)",
+      "medir(conversiones)",
+      "optimizar(resultados)"
     ],
-    "readyLabel": "listo para tu empresa"
+    "readyLabel": "Google Ads + páginas web"
   },
   "company": {
     "eyebrow": "/ Quiénes somos",
@@ -237,7 +245,7 @@
     "description": "Dejanos tu consulta por el formulario o escribinos por email. Te respondemos a la brevedad.",
     "navigationLabel": "Navegación",
     "contactLabel": "Contacto",
-    "footerDescription": "Desarrollo de soluciones de software a medida para pymes y empresas.",
+    "footerDescription": "Google Ads y desarrollo web para generar consultas. También creamos sistemas de software a medida y soluciones de inteligencia artificial.",
     "legalLinks": [
       { "label": "Términos y Condiciones", "href": "/terminos" },
       { "label": "Política de Privacidad", "href": "/privacidad" }
@@ -250,11 +258,12 @@
       { "label": "Pedir presupuesto", "href": "#presupuesto" }
     ],
     "mainNavigation": [
+      { "label": "Inicio", "href": "#inicio" },
       { "label": "Servicios", "href": "#servicios" },
-      { "label": "Nosotros", "href": "#nosotros" },
-      { "label": "Proceso", "href": "#proceso" },
+      { "label": "Reviews", "href": "/reputacion" },
       { "label": "Recursos", "href": "/blog" },
-      { "label": "Pedir presupuesto", "href": "#presupuesto" }
+      { "label": "Precios", "href": "#presupuesto" },
+      { "label": "Solicitar presupuesto", "href": "#presupuesto" }
     ]
   },
   "chat": {
@@ -265,7 +274,7 @@
     "budgetCta": "Ir al formulario de presupuesto"
   },
   "quote": {
-    "title": "Contanos tu proyecto en 3 pasos",
-    "description": "Completa el recorrido para ver un resumen de ejemplo. La información no se envía ni se guarda."
+    "title": "Hablemos de tu próximo proyecto",
+    "description": "Contanos qué querés lograr y te orientamos sobre el servicio más adecuado. Al finalizar, podés enviar el resumen por WhatsApp."
   }
 }

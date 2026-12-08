@@ -66,7 +66,7 @@ export function MobileNav({ homePrefix = "" }: { homePrefix?: string }) {
               <h2 id="mobile-navigation-title" className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">¿A dónde vamos?</h2>
               <nav className="mt-7" aria-label="Navegación móvil">
                 <ol>
-                  {mainNavigation.filter(({ label }) => label !== "Pedir presupuesto").map(({ label, href }, index) => (
+                  {mainNavigation.filter(({ label }) => label !== "Solicitar presupuesto").map(({ label, href }, index) => (
                     <li key={href} className="border-b border-line first:border-t">
                       <Link href={href.startsWith("#") ? `${homePrefix}${href}` : href} onClick={() => setOpen(false)} className="group flex min-h-16 items-center justify-between gap-4 py-4 text-xl font-semibold text-ink transition-colors hover:text-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:text-2xl">
                         <span className="flex items-center gap-4"><span aria-hidden="true" className="text-xs font-bold tabular-nums text-muted">0{index + 1}</span>{label}</span>
@@ -84,7 +84,7 @@ export function MobileNav({ homePrefix = "" }: { homePrefix?: string }) {
                   <p className="mt-1 text-sm text-muted">{configuracion.location}</p>
                 </div>
                 <Link href={`${homePrefix}#presupuesto`} onClick={() => setOpen(false)} className="inline-flex min-h-14 items-center justify-between gap-6 rounded-full bg-ink px-6 text-sm font-semibold text-white transition hover:bg-brand hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:min-w-64">
-                  Pedir presupuesto
+                  Solicitar presupuesto
                   <ArrowUpRight size={20} />
                 </Link>
               </div>
