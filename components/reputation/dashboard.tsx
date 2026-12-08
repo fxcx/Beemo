@@ -1,18 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { signOut } from "next-auth/react";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { fetchPlatformApi, platformApiJson } from "@/lib/reputation/platform-api";
+import {
+  AuthenticationRequiredError,
+  fetchPlatformApi,
+  loadReputationDashboard,
+  platformApiJson,
+} from "@/lib/reputation/platform-api";
 import type { DashboardData, ModerationStatus, ReputationBusiness, ReputationReview } from "@/lib/reputation/types";
 
-type Props = { initialData?: DashboardData; userName?: string };
 type ViewFilter = "ALL" | ModerationStatus;
-type SessionResponse = { user: { name: string | null; email: string } };
 type ApiErrorResponse = { error?: string };
-
-class AuthenticationRequiredError extends Error {}
 
 const statusNames: Record<ModerationStatus, string> = {
   PENDING: "Pendiente",
@@ -20,20 +20,19 @@ const statusNames: Record<ModerationStatus, string> = {
   REJECTED: "Rechazada",
 };
 
-export function ReputationDashboard({ initialData, userName: initialUserName = "Usuario" }: Props) {
+export function ReputationDashboard() {
   const router = useRouter();
-  const [data, setData] = useState<DashboardData | null>(initialData ?? null);
-  const [userName, setUserName] = useState(initialUserName);
-  const [loading, setLoading] = useState(!initialData);
+  const [data, setData] = useState<DashboardData | null>(null);
+  const [userName, setUserName] = useState("Usuario");
+  const [loading, setLoading] = useState(true);
   const [pageError, setPageError] = useState("");
   const [filter, setFilter] = useState<ViewFilter>("ALL");
-  const [selectedBusinessId, setSelectedBusinessId] = useState(initialData?.businesses[0]?.id ?? "");
+  const [selectedBusinessId, setSelectedBusinessId] = useState("");
   const [error, setError] = useState("");
   const [busyReviewId, setBusyReviewId] = useState("");
   const [savingSettings, setSavingSettings] = useState(false);
 
   useEffect(() => {
-    if (initialData) return;
     let active = true;
     void loadReputationDashboard()
       .then((result) => {
@@ -57,7 +56,7 @@ export function ReputationDashboard({ initialData, userName: initialUserName = "
     return () => {
       active = false;
     };
-  }, [initialData, router]);
+  }, [router]);
 
   const filteredReviews = useMemo(
     () => filter === "ALL" ? (data?.reviews ?? []) : (data?.reviews ?? []).filter((review) => review.moderation_status === filter),
@@ -66,19 +65,6 @@ export function ReputationDashboard({ initialData, userName: initialUserName = "
   const selectedBusiness = data?.businesses.find((business) => business.id === selectedBusinessId);
 
   async function reload() {
-    if (initialData) {
-      const response = await fetch("/api/reputation", { cache: "no-store" });
-      const result = await response.json() as DashboardData | ApiErrorResponse;
-      if (!response.ok || !("businesses" in result)) {
-        throw new Error(apiErrorMessage(result, "No pudimos actualizar el panel."));
-      }
-      setData(result);
-      if (!result.businesses.some((business) => business.id === selectedBusinessId)) {
-        setSelectedBusinessId(result.businesses[0]?.id ?? "");
-      }
-      return;
-    }
-
     const result = await loadReputationDashboard();
     setData(result.data);
     setUserName(result.userName);
@@ -99,11 +85,7 @@ export function ReputationDashboard({ initialData, userName: initialUserName = "
     setBusyReviewId(reviewId);
     setError("");
     try {
-      const path = initialData
-        ? `/api/reputation/reviews/${encodeURIComponent(reviewId)}`
-        : `/v1/reputation/reviews/${encodeURIComponent(reviewId)}`;
-      const request = initialData ? fetch : fetchPlatformApi;
-      const response = await request(path, {
+      const response = await fetchPlatformApi(`/v1/reputation/reviews/${encodeURIComponent(reviewId)}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ moderationStatus }),
@@ -126,11 +108,7 @@ export function ReputationDashboard({ initialData, userName: initialUserName = "
     setBusyReviewId(reviewId);
     setError("");
     try {
-      const path = initialData
-        ? `/api/reputation/reviews/${encodeURIComponent(reviewId)}`
-        : `/v1/reputation/reviews/${encodeURIComponent(reviewId)}`;
-      const request = initialData ? fetch : fetchPlatformApi;
-      const response = await request(path, { method: "DELETE" });
+      const response = await fetchPlatformApi(`/v1/reputation/reviews/${encodeURIComponent(reviewId)}`, { method: "DELETE" });
       if (!response.ok) {
         const result = await platformApiJson<ApiErrorResponse>(response);
         if (response.status === 401) throw new AuthenticationRequiredError();
@@ -152,11 +130,7 @@ export function ReputationDashboard({ initialData, userName: initialUserName = "
     const form = new FormData(event.currentTarget);
     const checkbox = (name: string) => form.get(name) === "on";
     try {
-      const path = initialData
-        ? `/api/reputation/businesses/${encodeURIComponent(selectedBusiness.id)}`
-        : `/v1/reputation/businesses/${encodeURIComponent(selectedBusiness.id)}`;
-      const request = initialData ? fetch : fetchPlatformApi;
-      const response = await request(path, {
+      const response = await fetchPlatformApi(`/v1/reputation/businesses/${encodeURIComponent(selectedBusiness.id)}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -190,7 +164,12 @@ export function ReputationDashboard({ initialData, userName: initialUserName = "
       <DashboardState
         title="No pudimos cargar tus opiniones"
         message={pageError || "El servicio de Reputación Online no está disponible."}
-        action={<button type="button" onClick={() => window.location.reload()} className="mt-5 font-semibold text-brand-deep hover:underline">Reintentar</button>}
+        action={
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onClick={() => window.location.reload()} className="min-h-11 rounded-full bg-ink px-5 text-sm font-semibold text-white hover:bg-black">Reintentar</button>
+            <Link href="/" className="inline-flex min-h-11 items-center rounded-full border border-line px-5 text-sm font-semibold text-brand-deep hover:border-ink">Volver a Beemo</Link>
+          </div>
+        }
         alert
       />
     );
@@ -209,10 +188,6 @@ export function ReputationDashboard({ initialData, userName: initialUserName = "
             <span className="text-sm text-muted">{userName}</span>
             <button type="button" onClick={async () => {
               try {
-                if (initialData) {
-                  await signOut({ redirectTo: "/" });
-                  return;
-                }
                 const response = await fetchPlatformApi("/v1/auth/logout", { method: "POST" });
                 if (!response.ok) throw new Error("No pudimos cerrar la sesión.");
                 router.replace("/");
@@ -318,34 +293,6 @@ export function ReputationDashboard({ initialData, userName: initialUserName = "
       </div>
     </main>
   );
-}
-
-async function loadReputationDashboard(): Promise<{ data: DashboardData; userName: string }> {
-  const sessionResponse = await fetchPlatformApi("/v1/auth/session");
-  if (sessionResponse.status === 401) throw new AuthenticationRequiredError();
-  const sessionResult = await platformApiJson<SessionResponse | ApiErrorResponse>(sessionResponse);
-  if (!sessionResponse.ok || !("user" in sessionResult)) {
-    throw new Error(apiErrorMessage(sessionResult, "No pudimos validar tu sesión."));
-  }
-
-  const response = await fetchPlatformApi("/v1/reputation");
-  if (response.status === 401) throw new AuthenticationRequiredError();
-  const result = await platformApiJson<DashboardData | ApiErrorResponse>(response);
-  if (!response.ok || !("businesses" in result)) {
-    throw new Error(apiErrorMessage(result, "No pudimos actualizar el panel."));
-  }
-
-  return {
-    data: result,
-    userName: sessionResult.user.name ?? sessionResult.user.email ?? "Usuario",
-  };
-}
-
-function apiErrorMessage(value: unknown, fallback: string): string {
-  if (typeof value !== "object" || value === null || !("error" in value) || typeof value.error !== "string") {
-    return fallback;
-  }
-  return value.error;
 }
 
 function DashboardState({

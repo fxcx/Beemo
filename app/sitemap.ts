@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = configuracion.siteUrl;
   return [
     { url: siteUrl, lastModified: new Date() },
+    { url: `${siteUrl}/precios`, lastModified: new Date() },
     { url: `${siteUrl}/blog`, lastModified: new Date() },
     ...blogAuthors.map((author) => ({ url: `${siteUrl}${author.href}`, lastModified: new Date() })),
     { url: `${siteUrl}/terminos`, lastModified: new Date() },

@@ -2,33 +2,35 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import {
+  METATRON_SEGMENTS,
+  METATRON_STAGES,
+  METATRON_STARTS,
+  getStaticTime,
+  getSpinAtTime,
+  getTimelineTime,
+} from "./metatron-timeline";
+
+export {
+  DODECA_FINAL_AT,
+  METATRON_DURATION,
+  METATRON_STAGES,
+} from "./metatron-timeline";
 
 /**
- * Logo que evoluciona por todas sus formas hasta formar el Cubo de Metatrón.
+ * Logo que evoluciona por formas geométricas hasta el Dodecaedro.
  *
- *   Punto → Tetraedro → Cubo → Octaedro → Icosaedro → Dodecaedro → Cubo de Metatrón
+ *   Punto → Tetraedro → Cubo → Octaedro → Icosaedro → Dodecaedro
  *
  * Un mismo grupo de 20 nodos se reparte entre los vértices de cada forma (los que
- * sobran se funden con otro nodo), y las aristas aparecen y desaparecen entre
- * formas. El Cubo de Metatrón son 13 nodos, 78 líneas y 13 círculos. Al llegar ahí
- * el logo queda de frente, plano, como el símbolo clásico.
+ * sobran se funden con otro nodo), y las aristas aparecen y desaparecen entre formas.
  *
  * Es independiente: no importa nada de tu proyecto.
  * Instalar:  npm i three   y   npm i -D @types/three
  */
 
-export const METATRON_STAGES = [
-  "Punto",
-  "Tetraedro",
-  "Cubo",
-  "Octaedro",
-  "Icosaedro",
-  "Dodecaedro",
-  "Cubo de Metatrón",
-] as const;
-
 export type MetatronLogo3DProps = {
-  /** lado en px. Para ver bien las 78 líneas del final conviene 96 o más */
+  /** lado en px. Para ver bien los detalles conviene 96 o más */
   size?: number;
   /** color de líneas, nodos y círculos (cualquier color CSS) */
   color?: string;
@@ -36,11 +38,11 @@ export type MetatronLogo3DProps = {
   inverted?: boolean;
   /** velocidad de la secuencia (1 = normal) */
   speed?: number;
-  /** true: repite sin parar. false: evoluciona una vez y se queda en el Cubo de Metatrón */
+  /** true: repite sin parar. false: evoluciona una vez y se queda en el Dodecaedro */
   loop?: boolean;
   /**
    * Muestra un instante fijo de la secuencia (en segundos, 0 a METATRON_DURATION).
-   * Sirve para un logo estático; ejemplo: METATRON_FINAL_AT deja el Cubo de Metatrón.
+   * Sirve para un logo estático; DODECA_FINAL_AT deja el Dodecaedro.
    */
   staticAt?: number;
   className?: string;
@@ -55,7 +57,6 @@ export type MetatronLogo3DProps = {
 type V3 = [number, number, number];
 const SLOTS = 20; // nodos disponibles: los 20 vértices del dodecaedro
 const PHI = (1 + Math.sqrt(5)) / 2;
-const META_R = 0.42; // separación entre círculos del Cubo de Metatrón
 
 const normalize = (pts: V3[]): V3[] => {
   const r = Math.max(...pts.map((p) => Math.hypot(p[0], p[1], p[2])));
@@ -84,32 +85,21 @@ for (const a of signs)
   for (const b of signs)
     dodecaV.push([0, a / PHI, b * PHI], [a / PHI, b * PHI, 0], [b * PHI, 0, a / PHI]);
 const dodeca = normalize(dodecaV);
-// Cubo de Metatrón: centro, 6 círculos alrededor y 6 más en las mismas direcciones
-const metatron: V3[] = [[0, 0, 0]];
-for (const k of [1, 2]) {
-  for (let i = 0; i < 6; i++) {
-    const a = Math.PI / 2 + (i * Math.PI) / 3;
-    metatron.push([Math.cos(a) * META_R * k, Math.sin(a) * META_R * k, 0]);
-  }
-}
 
-type ShapeDef = { verts: V3[]; allPairs: boolean; flat: number };
+type ShapeDef = { verts: V3[] };
 const DEFS: ShapeDef[] = [
-  { verts: [[0, 0, 0]], allPairs: false, flat: 0 }, // Punto
-  { verts: tetra, allPairs: false, flat: 0 },
-  { verts: cube, allPairs: false, flat: 0 },
-  { verts: octa, allPairs: false, flat: 0 },
-  { verts: icosa, allPairs: false, flat: 0 },
-  { verts: dodeca, allPairs: false, flat: 0 },
-  { verts: metatron, allPairs: true, flat: 1 }, // Cubo de Metatrón
+  { verts: [[0, 0, 0]] }, // Punto
+  { verts: tetra },
+  { verts: cube },
+  { verts: octa },
+  { verts: icosa },
+  { verts: dodeca },
 ];
-const META = DEFS.length - 1;
 
 type Shape = {
   pos: Float32Array; // SLOTS * 3
   prim: Float32Array; // 1 si el nodo es un vértice de la forma, 0 si se funde con otro
   edges: Set<number>; // índices dentro del pool de aristas
-  flat: number;
   slotOfVertex: number[];
 };
 
@@ -172,7 +162,7 @@ function build(): Built {
       pos.set(def.verts[best], s * 3);
     }
 
-    // aristas: los pares de vértices más cercanos entre sí (o todos, en Metatrón)
+    // aristas: los pares de vértices más cercanos entre sí
     const edges = new Set<number>();
     if (k > 1) {
       let min = Infinity;
@@ -193,7 +183,7 @@ function build(): Built {
             def.verts[i][1] - def.verts[j][1],
             def.verts[i][2] - def.verts[j][2]
           );
-          if (!def.allPairs && d > min * 1.001) continue;
+          if (d > min * 1.001) continue;
           const a = Math.min(slotOfVertex[i], slotOfVertex[j]);
           const b = Math.max(slotOfVertex[i], slotOfVertex[j]);
           const key = a * SLOTS + b;
@@ -208,35 +198,13 @@ function build(): Built {
         }
     }
     prev = pos;
-    return { pos, prim, edges, flat: def.flat, slotOfVertex };
+    return { pos, prim, edges, slotOfVertex };
   });
   cache = { shapes, poolA, poolB };
   return cache;
 }
 
 // ───────────────────────────── línea de tiempo ─────────────────────────────
-
-// segundos de transformación (m) y de pausa (h) en cada forma
-const SEGMENTS = [
-  { m: 1.6, h: 0.6 }, // Punto → Tetraedro
-  { m: 1.4, h: 0.8 }, // → Cubo
-  { m: 1.4, h: 0.8 }, // → Octaedro
-  { m: 1.5, h: 0.8 }, // → Icosaedro
-  { m: 1.5, h: 0.9 }, // → Dodecaedro
-  { m: 2.0, h: 3.5 }, // → Cubo de Metatrón
-  { m: 1.6, h: 0.3 }, // → Punto (vuelve a empezar)
-];
-const STARTS: number[] = [];
-let acc = 0;
-for (const s of SEGMENTS) {
-  STARTS.push(acc);
-  acc += s.m + s.h;
-}
-/** duración total de un ciclo, en segundos */
-export const METATRON_DURATION = acc;
-/** instante en que el Cubo de Metatrón ya está completo y de frente */
-export const METATRON_FINAL_AT = STARTS[META - 1] + SEGMENTS[META - 1].m + 1.2;
-const STOP_AT = STARTS[META - 1] + SEGMENTS[META - 1].m; // fin de la forma, para loop={false}
 
 const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -249,7 +217,6 @@ const smoothstep = (a: number, b: number, x: number) => {
 
 const EDGE_R = 0.02;
 const NODE_R = 0.06;
-const RING_R = 0.012;
 const FRAME_RADIUS = 1.34; // radio que debe entrar en el cuadro
 
 export function MetatronLogo3D({
@@ -260,7 +227,7 @@ export function MetatronLogo3D({
   loop = true,
   staticAt,
   className = "",
-  label = "Cubo de Metatrón",
+  label = "Dodecaedro",
   onStageChange,
 }: MetatronLogo3DProps) {
   const mountRef = useRef<HTMLSpanElement>(null);
@@ -269,7 +236,10 @@ export function MetatronLogo3D({
   const boostUntilRef = useRef(0);
   const restartRef = useRef(false);
   const propsRef = useRef({ speed, loop, staticAt, onStageChange });
-  propsRef.current = { speed, loop, staticAt, onStageChange };
+
+  useEffect(() => {
+    propsRef.current = { speed, loop, staticAt, onStageChange };
+  }, [speed, loop, staticAt, onStageChange]);
 
   const resolvedColor = color ?? (inverted ? "#f5f6f8" : "#0b0b0c");
 
@@ -287,10 +257,6 @@ export function MetatronLogo3D({
     if (!mount) return;
     const { shapes, poolA, poolB } = build();
     const E = poolA.length;
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -327,14 +293,12 @@ export function MetatronLogo3D({
 
     const edgeGeo = new THREE.CylinderGeometry(EDGE_R, EDGE_R, 1, 8);
     const nodeGeo = new THREE.SphereGeometry(NODE_R, 18, 12);
-    const ringGeo = new THREE.TorusGeometry(META_R, RING_R, 8, 64);
     const edgeMesh = new THREE.InstancedMesh(edgeGeo, material, Math.max(E, 1));
     const nodeMesh = new THREE.InstancedMesh(nodeGeo, material, SLOTS);
-    const ringMesh = new THREE.InstancedMesh(ringGeo, material, DEFS[META].verts.length);
-    for (const m of [edgeMesh, nodeMesh, ringMesh]) m.frustumCulled = false;
+    for (const m of [edgeMesh, nodeMesh]) m.frustumCulled = false;
 
     const orient = new THREE.Group(); // orientación de la secuencia
-    orient.add(edgeMesh, nodeMesh, ringMesh);
+    orient.add(edgeMesh, nodeMesh);
     const tilt = new THREE.Group(); // sigue levemente al mouse
     tilt.add(orient);
     scene.add(tilt);
@@ -344,9 +308,7 @@ export function MetatronLogo3D({
     const yAxis = new THREE.Vector3(0, 1, 0);
     const dir = new THREE.Vector3();
     const qSpin = new THREE.Quaternion();
-    const qId = new THREE.Quaternion();
     const euler = new THREE.Euler();
-    const ringSlots = shapes[META].slotOfVertex;
     const EPS = 1e-4;
 
     let stage = -1;
@@ -355,18 +317,18 @@ export function MetatronLogo3D({
     /** Dibuja la secuencia en el instante t (segundos dentro del ciclo). */
     const apply = (t: number) => {
       // qué tramo es
-      let i = SEGMENTS.length - 1;
-      for (let n = 0; n < SEGMENTS.length; n++) {
-        if (t < STARTS[n] + SEGMENTS[n].m + SEGMENTS[n].h) {
+      let i = METATRON_SEGMENTS.length - 1;
+      for (let n = 0; n < METATRON_SEGMENTS.length; n++) {
+        if (t < METATRON_STARTS[n] + METATRON_SEGMENTS[n].m + METATRON_SEGMENTS[n].h) {
           i = n;
           break;
         }
       }
-      const local = t - STARTS[i];
-      const morphing = local < SEGMENTS[i].m;
-      const u = morphing ? Math.max(local, 0) / SEGMENTS[i].m : 1;
+      const local = t - METATRON_STARTS[i];
+      const morphing = i < DEFS.length - 1 && local < METATRON_SEGMENTS[i].m;
+      const u = morphing ? Math.max(local, 0) / METATRON_SEGMENTS[i].m : 1;
       const p = easeInOutCubic(u);
-      const to = (i + 1) % DEFS.length;
+      const to = Math.min(i + 1, DEFS.length - 1);
       const A = morphing ? shapes[i] : shapes[to];
       const B = shapes[to];
       const fromIdx = morphing ? i : to;
@@ -404,24 +366,10 @@ export function MetatronLogo3D({
       }
       edgeMesh.instanceMatrix.needsUpdate = true;
 
-      // 13 círculos: aparecen al final del camino hacia Metatrón y se van al salir
-      let ringW = 0;
-      if (to === META) ringW = morphing ? smoothstep(0.7, 1, u) : 1;
-      else if (fromIdx === META) ringW = 1 - smoothstep(0, 0.35, u);
-      for (let r = 0; r < ringSlots.length; r++) {
-        dummy.position.copy(P[ringSlots[r]]);
-        dummy.quaternion.identity();
-        dummy.scale.setScalar(Math.max(ringW, EPS));
-        dummy.updateMatrix();
-        ringMesh.setMatrixAt(r, dummy.matrix);
-      }
-      ringMesh.instanceMatrix.needsUpdate = true;
-
-      // orientación: gira libre, pero queda de frente cuando la forma es plana
-      const flat = A.flat + (B.flat - A.flat) * p;
-      euler.set(0.38 + 0.12 * Math.sin(t * 0.35), t * 0.55, 0);
+      // orientación: gira libre durante toda la secuencia
+      const { rotationX, rotationY } = getSpinAtTime(t);
+      euler.set(rotationX, rotationY, 0);
       qSpin.setFromEuler(euler);
-      qSpin.slerp(qId, flat);
       orient.quaternion.copy(qSpin);
 
       const now = u >= 0.5 ? to : fromIdx;
@@ -440,19 +388,11 @@ export function MetatronLogo3D({
     let boost = 0;
     let visible = true;
     let lastNow = 0;
+    let animationRunning = false;
+    let pointerListening = false;
 
     const staticTime = () => {
-      const s = propsRef.current.staticAt;
-      if (s !== undefined) return s;
-      return reduceMotion ? METATRON_FINAL_AT : undefined;
-    };
-
-    redrawRef.current = () => {
-      const st = staticTime();
-      if (st !== undefined) {
-        apply(st);
-        draw();
-      }
+      return getStaticTime(propsRef.current.staticAt);
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -463,6 +403,57 @@ export function MetatronLogo3D({
       mouse.ty = THREE.MathUtils.clamp(dy * 2.2, -1, 1);
     };
 
+    const animate = (now: number) => {
+      const st = staticTime();
+      if (st !== undefined) {
+        syncAnimation();
+        return;
+      }
+
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+      if (!visible) return;
+      const { speed: sp, loop: lp } = propsRef.current;
+
+      if (restartRef.current) {
+        restartRef.current = false;
+        time = 0;
+      }
+      const target = now < boostUntilRef.current ? 1 : 0;
+      boost += (target - boost) * Math.min(dt * 4, 1);
+      time += dt * sp * (1 + boost * 2);
+
+      const timelineTime = getTimelineTime(time, lp);
+      mouse.x += (mouse.tx - mouse.x) * 0.06;
+      mouse.y += (mouse.ty - mouse.y) * 0.06;
+      apply(timelineTime);
+      draw();
+    };
+
+    const syncAnimation = () => {
+      const st = staticTime();
+      if (st !== undefined) {
+        if (animationRunning) renderer.setAnimationLoop(null);
+        animationRunning = false;
+        if (pointerListening) {
+          window.removeEventListener("pointermove", onPointerMove);
+          pointerListening = false;
+        }
+        apply(st);
+        draw();
+        return;
+      }
+
+      if (!animationRunning) {
+        lastNow = 0;
+        animationRunning = true;
+        window.addEventListener("pointermove", onPointerMove, { passive: true });
+        pointerListening = true;
+        renderer.setAnimationLoop(animate);
+      }
+    };
+    redrawRef.current = syncAnimation;
+
     const io = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
@@ -471,53 +462,18 @@ export function MetatronLogo3D({
     );
     io.observe(mount);
 
-    const st0 = staticTime();
-    if (st0 !== undefined) {
-      apply(st0);
-      draw();
-    } else {
-      window.addEventListener("pointermove", onPointerMove, { passive: true });
-      renderer.setAnimationLoop((now: number) => {
-        const dt = Math.min((now - lastNow) / 1000, 0.05);
-        lastNow = now;
-        if (!visible) return;
-        const { speed: sp, loop: lp } = propsRef.current;
-
-        if (restartRef.current) {
-          restartRef.current = false;
-          time = 0;
-        }
-        const target = now < boostUntilRef.current ? 1 : 0;
-        boost += (target - boost) * Math.min(dt * 4, 1);
-        time += dt * sp * (1 + boost * 2);
-
-        let t: number;
-        if (lp) {
-          time %= METATRON_DURATION;
-          t = time;
-        } else {
-          time = Math.min(time, STOP_AT + 1.2);
-          t = time;
-        }
-        mouse.x += (mouse.tx - mouse.x) * 0.06;
-        mouse.y += (mouse.ty - mouse.y) * 0.06;
-        apply(t);
-        draw();
-      });
-    }
+    syncAnimation();
 
     return () => {
       renderer.setAnimationLoop(null);
       io.disconnect();
-      window.removeEventListener("pointermove", onPointerMove);
+      if (pointerListening) window.removeEventListener("pointermove", onPointerMove);
       redrawRef.current = () => {};
       // Three.js no libera la memoria de la GPU solo: hay que hacerlo a mano.
       edgeGeo.dispose();
       nodeGeo.dispose();
-      ringGeo.dispose();
       edgeMesh.dispose();
       nodeMesh.dispose();
-      ringMesh.dispose();
       material.dispose();
       materialRef.current = null;
       renderer.dispose();

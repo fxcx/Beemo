@@ -31,3 +31,8 @@ test("main navigation links Reviews to the private reputation panel", () => {
   assert.ok(mainNavigation.some((item) => item.label === "Reviews" && item.href === "/reputacion"));
 });
 
+test("main navigation opens the public pricing page", () => {
+  const mainNavigation = siteContent.contact.mainNavigation;
+  assert.ok(mainNavigation.some((item) => item.label === "Precios" && item.href === "/precios"));
+});
+

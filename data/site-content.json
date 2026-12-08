@@ -262,7 +262,7 @@
       { "label": "Servicios", "href": "#servicios" },
       { "label": "Reviews", "href": "/reputacion" },
       { "label": "Recursos", "href": "/blog" },
-      { "label": "Precios", "href": "#presupuesto" },
+      { "label": "Precios", "href": "/precios" },
       { "label": "Solicitar presupuesto", "href": "#presupuesto" }
     ]
   },
