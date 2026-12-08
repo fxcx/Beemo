@@ -1,0 +1,230 @@
+{
+  "planHash": "4486666774690e38ac8e1be116f2d21528a37131c79300b35c3dcece63809475",
+  "phase": "baseline",
+  "recordedAtUtc": "2026-12-08T06:15:29.0218538Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 970,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "tsc-no-emit",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 11662
+      },
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\n\u003E Beemo@1.0.0 build /home/facu/proyectos/Personal/beemo/beemo\n\u003E next build\n\n\u25B2 Next.js 16.4.5 (Turbopack)\n- Environments: .env\n\u2713 Running next.config.ts took 120ms\n\n  Creating an optimized production build ...\n\u2713 Compiled successfully in 1351ms\n  Running TypeScript ...\n  Finished TypeScript in 2.6s ...\n  Collecting page data using 5 workers ...\n  Generating static pages using 5 workers (0/28) ...\n  Generating static pages using 5 workers (7/28) \n  Generating static pages using 5 workers (14/28) \n  Generating static pages using 5 workers (21/28) \n\u2713 Generating static pages using 5 workers (28/28) in 625ms\n  Finalizing page optimization ...\n\nRoute (app)\n\u250C \u0192 /\n\u251C \u25CB /_not-found\n\u251C \u0192 /api/auth/[...nextauth]\n\u251C \u0192 /api/reputation\n\u251C \u0192 /api/reputation/businesses/[businessId]\n\u251C \u0192 /api/reputation/reviews/[reviewId]\n\u251C \u0192 /api/reviews/[slug]\n\u251C \u25CB /blog\n\u251C   /blog/[slug]\n\u2502 \u251C \u25CF /blog/software-a-medida\n\u2502 \u251C \u25CF /blog/desarrollo-web-para-empresas\n\u2502 \u251C \u25CF /blog/agentes-de-ia-para-empresas\n\u2502 \u2514 \u25CF [\u002B4 more paths]\n\u251C   /blog/autores/[slug]\n\u2502 \u2514 \u25CF /blog/autores/equipo-beemo\n\u251C \u25CB /icon.svg\n\u251C \u25CB /privacidad\n\u251C \u0192 /reputacion\n\u251C \u25CB /reputacion/login\n\u251C \u0192 /reviews/[slug]\n\u251C \u25CB /robots.txt\n\u251C   /servicios/[slug]\n\u2502 \u251C \u25CF /servicios/landing-page-google\n\u2502 \u251C \u25CF /servicios/contenido-meta-ads\n\u2502 \u251C \u25CF /servicios/asesoramiento-consultoria\n\u2502 \u2514 \u25CF [\u002B6 more paths]\n\u251C \u25CB /sitemap.xml\n\u2514 \u25CB /terminos\n\n\n\u25CB  (Static)   prerendered as static content\n\u25CF  (SSG)      prerendered as static HTML (uses generateStaticParams)\n\u0192  (Dynamic)  server-rendered on demand\n\n",
+        "durationMs": 7663
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "(node:62506) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/facu/proyectos/Personal/beemo/beemo/lib/password.ts is not specified and it doesn\u0027t parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \u0022type\u0022: \u0022module\u0022 to /home/facu/proyectos/Personal/beemo/beemo/package.json.\n(Use \u0060node --trace-warnings ...\u0060 to show where the warning was created)\n\u2714 password hashes verify only the original password (130.146535ms)\n(node:62507) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/facu/proyectos/Personal/beemo/beemo/lib/reputation/platform-api.ts is not specified and it doesn\u0027t parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \u0022type\u0022: \u0022module\u0022 to /home/facu/proyectos/Personal/beemo/beemo/package.json.\n(Use \u0060node --trace-warnings ...\u0060 to show where the warning was created)\n\u2714 builds Worker endpoints from the configured public API origin (1.696492ms)\n\u2714 does not silently fall back when the Worker API origin is missing (2.366647ms)\n\u2714 browser API requests include credentials and are not cached (28.693883ms)\n(node:62513) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/facu/proyectos/Personal/beemo/beemo/lib/reputation/validation.ts is not specified and it doesn\u0027t parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \u0022type\u0022: \u0022module\u0022 to /home/facu/proyectos/Personal/beemo/beemo/package.json.\n(Use \u0060node --trace-warnings ...\u0060 to show where the warning was created)\n\u2714 Google review links allow Google Maps URLs and reject unrelated hosts (1.749693ms)\n\u2714 a public review page requires a Google review link (1.87819ms)\n\u2714 client IP resolution never groups unknown visitors under one shared address (23.942457ms)\n\u2714 the unavailable reputation state keeps home navigation and a retry path (14.480206ms)\n\u2714 growth services lead while software and AI remain available (1.156203ms)\n\u2714 selected legacy services are not presented in the software category (0.222722ms)\n\u2714 main navigation links Reviews to the private reputation panel (1.029965ms)\n\u2139 tests 11\n\u2139 suites 0\n\u2139 pass 11\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 261.282898\n",
+        "durationMs": 393,
+        "testResults": {
+          "testFramework": "unknown",
+          "runnerDetectedFrom": "none",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      },
+      {
+        "name": "lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": false,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 1,
+        "outputSample": "\n\u003E Beemo@1.0.0 lint /home/facu/proyectos/Personal/beemo/beemo\n\u003E eslint .\n\n\n/home/facu/proyectos/Personal/beemo/beemo/.agents/skills/impeccable/scripts/live-browser.js\n    292:5   warning  \u0027cssId\u0027 is assigned a value but never used                  @typescript-eslint/no-unused-vars\n   1368:12  warning  \u0027configureModifierPillStyle\u0027 is defined but never used      @typescript-eslint/no-unused-vars\n   1415:12  warning  \u0027bindConfigureModifierPillHover\u0027 is defined but never used  @typescript-eslint/no-unused-vars\n   3114:7   warning  \u0027paramsPanelInner\u0027 is assigned a value but never used       @typescript-eslint/no-unused-vars\n   5371:12  warning  \u0027scopeCssBlock\u0027 is defined but never used                   @typescript-eslint/no-unused-vars\n   6868:22  warning  \u0027why\u0027 is defined but never used                             @typescript-eslint/no-unused-vars\n   6922:23  warning  \u0027why\u0027 is defined but never used                             @typescript-eslint/no-unused-vars\n   6924:13  warning  \u0027prevTarget\u0027 is assigned a value but never used             @typescript-eslint/no-unused-vars\n   9425:12  warning  \u0027commitAcceptedVariantToDom\u0027 is defined but never used      @typescript-eslint/no-unused-vars\n  10244:12  warning  \u0027loadPickPref\u0027 is defined but never used                    @typescript-eslint/no-unused-vars\n  10248:12  warning  \u0027savePickPref\u0027 is defined but never used                    @typescript-eslint/no-unused-vars\n  10368:31  warning  \u0027_theme\u0027 is defined but never used                          @typescript-eslint/no-unused-vars\n  10853:31  warning  \u0027reason\u0027 is defined but never used                          @typescript-eslint/no-unused-vars\n  12127:16  warning  \u0027e\u0027 is defined but never used                               @typescript-eslint/no-unused-vars\n  13220:31  warning  \u0027count\u0027 is defined but never used                           @typescript-eslint/no-unused-vars\n  13452:12  warning  \u0027highlightBold\u0027 is defined but never used                   @typescript-eslint/no-unused-vars\n\n/home/facu/proyectos/Personal/beemo/beemo/.agents/skills/impeccable/scripts/modern-screenshot.umd.js\n   1:16    warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:597   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:647   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:744   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:818   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:1355  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:1612  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:1910  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:4308  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:4705  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:5212  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:5403  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:5458  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:5465  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:5781  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions\n   1:58\n\u2026[truncated]",
+        "durationMs": 7526
+      },
+      {
+        "name": "home-page-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022es-AR\u0022\u003E\u003Chead\u003E\u003Cmeta charSet=\u0022utf-8\u0022/\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022image\u0022 href=\u0022https://web.laplatasystems.com.ar/assets/equipo-lps.jpg\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/_next/static/chunks/app_globals_0yg4wg8plh8sv.css\u0022 data-precedence=\u0022next_static/chunks/app_globals_0yg4wg8plh8sv.css\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022 href=\u0022/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1284r8p70r3hq._.js\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/1wg3_next_dist_compiled_react-dom_cjs_react-dom-client_development_06k9ixoaso8zc.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1wg3_next_dist_compiled_react-dom_cjs_react-dom_development_0xk6_abfjv-xb.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1wg3_next_dist_compiled_react-dom_1awcqtt_gnfx6._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1wg3_next_dist_compiled_react-server-dom-turbopack_0h3_4xi-d991b._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1wg3_next_dist_compiled_next-devtools_index_0kb9kuh95c-fr.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1wg3_next_dist_compiled_0zt77pglku2rx._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1wg3_next_dist_client_0ak4t4ettdyr-._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1wg3_next_dist_0w2bvdctfrvl3._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/0zix_%40swc_helpers_cjs_0hi-e474n4mns._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/_1anvha4rlo79g._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/turbopack-_0gtezd6jdj6o5._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/_219uq1sj0q91c._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1wg3_next_dist_02j4llx9tjlcy._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/_0y4eth48193bn._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1dql_three_build_three_core_1b1iemq_9t0j7.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1dql_three_build_three_module_04jj_d6itvbxm.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1dql_three_build_three_module_07v05tyif3zix.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/0xe8_%40react-three_fiber_dist_17_u3aa1uwbx0._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules__pnpm_0_ufi68lk4no0._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cmeta name=\u0022theme-color\u0022 content=\u0022#19d58d\u0022/\u003E\u003Cmeta name=\u0022color-scheme\u0022 content=\u0022light\u0022/\u003E\u003Ctitle\u003EBeemo | Google Ads y desarrollo web para captar clientes\u003C/title\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Gesti\u00F3n de campa\u00F1as de Google Ads y desarrollo de p\u00E1ginas web orientadas a conversiones para captar clientes. Tambi\u00E9n creamos software a medida y soluciones de inteligencia artificial.\u0022/\u003E\u003Cmeta name=\u0022application-name\u0022 content=\u0022Beemo\u0022/\u003E\u003Cmeta name=\u0022robots\u0022 content=\u0022index, follow\u0022/\u003E\u003Clink rel=\u0022canonical\u0022 href=\u0022http://localhost:3000\u0022/\u003E\u003Cmeta name=\u0022facebook-domain-verification\u0022 content=\u0022oy1bz6nj585fayzmrzyr2xo2lt0zxg\u0022/\u003E\u003Cmeta property=\u0022og:title\u0022 content=\u0022Beemo | Google Ads y desarrollo web para captar clientes\u0022/\u003E\u003Cmeta property=\u0022og:description\u0022 content=\u0022Gesti\u00F3n de campa\u00F1as de Google Ads y desarrollo de p\u00E1ginas web orientadas a conversiones para captar clientes. Tambi\u00E9n creamos software a medida y soluciones de inteligencia artificial.\u0022/\u003E\u003Cmeta property=\u0022og:url\u0022 content=\u0022http://localhost:3000\u0022/\u003E\u003Cmeta property=\u0022og:site_name\u0022 content=\u0022Beemo\u0022/\u003E\u003Cmeta property=\u0022og:locale\u0022 content=\u0022es_AR\u0022/\u003E\u003Cmeta property=\u0022og:type\u0022 content=\u0022website\u0022/\u003E\u003Cmeta name=\u0022twitter:card\u0022 content=\u0022summary\u0022/\u003E\u003Cmeta name=\u0022twitter:title\u0022 content=\u0022Beemo | Google Ads y desarrollo web para captar clientes\u0022/\u003E\u003Cmeta name=\u0022twitter:description\u0022 content=\u0022Gesti\u00F3n de campa\u00F1as de Google Ads y desarrollo de p\u00E1ginas web orientadas a conversiones para captar clientes. Tambi\u00E9n creamos software a medida y soluciones de inteligencia artificial.\u0022/\u003E\u003Clink rel=\u0022icon\u0022 href=\u0022/icon.svg?icon.2lkci8t8xkvgj.svg\u0022 sizes=\u0022any\u0022 type=\u0022image/svg\u002Bxml\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/1wg3_next_dist_build_polyfills_polyfill-nomodule.js\u0022 noModule=\u0022\u0022\u003E\u003C/script\u003E\u003C/hea\n\u2026[truncated]",
+        "durationMs": 8890
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/pnpm",
+        "args": [
+          "install",
+          "--frozen-lockfile"
+        ],
+        "cwd": "/home/facu/proyectos/Personal/beemo/beemo",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/node",
+        "nodeVersion": "v24.18.1",
+        "packageManager": "pnpm",
+        "packageManagerExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/pnpm",
+        "packageManagerVersion": "10.28.2",
+        "cleanup": {
+          "RootProcessId": 61136,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tsc-no-emit",
+        "resolvedExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/pnpm",
+        "args": [
+          "exec",
+          "tsc",
+          "--noEmit"
+        ],
+        "cwd": "/home/facu/proyectos/Personal/beemo/beemo",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/node",
+        "nodeVersion": "v24.18.1",
+        "packageManager": "pnpm",
+        "packageManagerExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/pnpm",
+        "packageManagerVersion": "10.28.2",
+        "cleanup": {
+          "RootProcessId": 61208,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/pnpm",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "/home/facu/proyectos/Personal/beemo/beemo",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/node",
+        "nodeVersion": "v24.18.1",
+        "packageManager": "pnpm",
+        "packageManagerExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/pnpm",
+        "packageManagerVersion": "10.28.2",
+        "cleanup": {
+          "RootProcessId": 62078,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/node",
+        "args": [
+          "--test"
+        ],
+        "cwd": "/home/facu/proyectos/Personal/beemo/beemo",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 62500,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "lint",
+        "resolvedExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/pnpm",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "/home/facu/proyectos/Personal/beemo/beemo",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/node",
+        "nodeVersion": "v24.18.1",
+        "packageManager": "pnpm",
+        "packageManagerExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/pnpm",
+        "packageManagerVersion": "10.28.2",
+        "cleanup": {
+          "RootProcessId": 62548,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "home-page-200",
+        "resolvedExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/pnpm",
+        "args": [
+          "run",
+          "dev"
+        ],
+        "cwd": "/home/facu/proyectos/Personal/beemo/beemo",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/node",
+        "nodeVersion": "v24.18.1",
+        "packageManager": "pnpm",
+        "packageManagerExecutable": "/home/facu/.nvm/versions/node/v24.18.1/bin/pnpm",
+        "packageManagerVersion": "10.28.2",
+        "cleanup": {
+          "RootProcessId": 62638,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

@@ -43,12 +43,21 @@ function DataUnavailable() {
       <div role="alert" className="max-w-xl rounded-2xl border border-line bg-white p-7 shadow-card">
         <h1 className="font-display text-2xl font-semibold">No pudimos cargar tus opiniones</h1>
         <p className="mt-3 leading-7 text-muted">Revisá la conexión con PostgREST o intentá nuevamente más tarde.</p>
-        <form action={async () => {
-          "use server";
-          await signOut({ redirectTo: "/reputacion/login" });
-        }}>
-          <button type="submit" className="mt-5 inline-flex font-semibold text-brand-deep hover:underline">Cerrar sesión</button>
-        </form>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <form action={async () => {
+            "use server";
+            redirect("/reputacion");
+          }}>
+            <button type="submit" className="min-h-11 rounded-full bg-ink px-5 text-sm font-semibold text-white hover:bg-black">Reintentar</button>
+          </form>
+          <Link href="/" className="inline-flex min-h-11 items-center rounded-full border border-line px-5 text-sm font-semibold text-brand-deep hover:border-ink">Volver a Beemo</Link>
+          <form action={async () => {
+            "use server";
+            await signOut({ redirectTo: "/reputacion/login" });
+          }}>
+            <button type="submit" className="min-h-11 rounded-full px-4 text-sm font-semibold text-muted hover:bg-surface">Cerrar sesión</button>
+          </form>
+        </div>
       </div>
     </main>
   );
