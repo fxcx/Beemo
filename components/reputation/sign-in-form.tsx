@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { fetchPlatformApi, platformApiJson } from "@/lib/reputation/platform-api";
 
-export function SignInForm() {
+export function SignInForm({ onSuccess }: { onSuccess?: () => void | Promise<void> } = {}) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -28,7 +28,11 @@ export function SignInForm() {
         setError(result.error ?? "No pudimos validar esos datos. Revisá el email y la contraseña.");
         return;
       }
-      router.replace("/reputacion");
+      if (onSuccess) {
+        await onSuccess();
+        return;
+      }
+      router.replace("/admin");
       router.refresh();
     } catch {
       setError("El acceso no está disponible en este momento. Intentá nuevamente más tarde.");

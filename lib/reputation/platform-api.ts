@@ -1,7 +1,24 @@
-import type { DashboardData } from "./types";
+import type { DashboardData, ReputationBusiness, ReputationReview } from "./types";
 
 type SessionResponse = { user: { name: string | null; email: string } };
 type ApiErrorResponse = { error?: string };
+
+export type PublicReviewPageData = {
+  business: ReputationBusiness;
+  reviews: ReputationReview[];
+};
+
+const defaultHomepageReviewsSlug = "demo-beemo";
+
+export class PlatformApiRequestError extends Error {
+  readonly status: number;
+
+  constructor(status: number) {
+    super(`Platform API request failed with status ${status}.`);
+    this.name = "PlatformApiRequestError";
+    this.status = status;
+  }
+}
 
 export function platformApiUrl(path: string): string {
   const configuredOrigin = process.env.NEXT_PUBLIC_PLATFORM_API_URL?.trim();
@@ -70,6 +87,29 @@ export async function loadReputationDashboard(): Promise<{ data: DashboardData; 
     data: result,
     userName: sessionResult.user.name ?? sessionResult.user.email ?? "Usuario",
   };
+}
+
+export function getHomepageReviewsSlug(): string {
+  return process.env.NEXT_PUBLIC_BEEMO_REVIEWS_SLUG?.trim() || defaultHomepageReviewsSlug;
+}
+
+export async function getPublicReviewPage(slug: string): Promise<PublicReviewPageData | null> {
+  const response = await fetchPlatformApi(`/v1/public/businesses/${encodeURIComponent(slug)}`);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new PlatformApiRequestError(response.status);
+  return platformApiJson<PublicReviewPageData>(response);
+}
+
+export async function getHomepageReviews(slug = getHomepageReviewsSlug()): Promise<ReputationReview[]> {
+  if (!slug || !isPlatformApiConfigured()) return [];
+  try {
+    const page = await getPublicReviewPage(slug);
+    if (!page || !page.business.show_approved_reviews) return [];
+    return page.reviews;
+  } catch (error) {
+    console.warn("Could not load homepage reviews.", error);
+    return [];
+  }
 }
 
 function platformApiErrorMessage(value: unknown, fallback: string): string {

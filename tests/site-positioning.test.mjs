@@ -26,9 +26,9 @@ test("selected legacy services are not presented in the software category", () =
   assert.ok(removedSlugs.every((slug) => software.services.some((service) => service.slug === slug && service.visible !== false)));
 });
 
-test("main navigation links Reviews to the private reputation panel", () => {
+test("main navigation keeps the private admin panel unlisted", () => {
   const mainNavigation = siteContent.contact.mainNavigation;
-  assert.ok(mainNavigation.some((item) => item.label === "Reviews" && item.href === "/reputacion"));
+  assert.equal(mainNavigation.some((item) => item.href === "/admin" || item.href === "/reputacion" || item.label === "Reviews"), false);
 });
 
 test("main navigation opens the public pricing page", () => {

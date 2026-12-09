@@ -260,7 +260,6 @@
     "mainNavigation": [
       { "label": "Inicio", "href": "#inicio" },
       { "label": "Servicios", "href": "#servicios" },
-      { "label": "Reviews", "href": "/reputacion" },
       { "label": "Recursos", "href": "/blog" },
       { "label": "Precios", "href": "/precios" },
       { "label": "Solicitar presupuesto", "href": "#presupuesto" }

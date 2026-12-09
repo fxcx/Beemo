@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { SignInForm } from "@/components/reputation/sign-in-form";
 import {
   AuthenticationRequiredError,
   fetchPlatformApi,
@@ -21,10 +21,10 @@ const statusNames: Record<ModerationStatus, string> = {
 };
 
 export function ReputationDashboard() {
-  const router = useRouter();
   const [data, setData] = useState<DashboardData | null>(null);
   const [userName, setUserName] = useState("Usuario");
   const [loading, setLoading] = useState(true);
+  const [needsAuth, setNeedsAuth] = useState(false);
   const [pageError, setPageError] = useState("");
   const [filter, setFilter] = useState<ViewFilter>("ALL");
   const [selectedBusinessId, setSelectedBusinessId] = useState("");
@@ -37,6 +37,7 @@ export function ReputationDashboard() {
     void loadReputationDashboard()
       .then((result) => {
         if (!active) return;
+        setNeedsAuth(false);
         setData(result.data);
         setUserName(result.userName);
         setSelectedBusinessId(result.data.businesses[0]?.id ?? "");
@@ -44,7 +45,7 @@ export function ReputationDashboard() {
       .catch((cause: unknown) => {
         if (!active) return;
         if (cause instanceof AuthenticationRequiredError) {
-          router.replace("/reputacion/login");
+          setNeedsAuth(true);
           return;
         }
         console.error("Could not load reputation dashboard.", cause);
@@ -56,7 +57,7 @@ export function ReputationDashboard() {
     return () => {
       active = false;
     };
-  }, [router]);
+  }, []);
 
   const filteredReviews = useMemo(
     () => filter === "ALL" ? (data?.reviews ?? []) : (data?.reviews ?? []).filter((review) => review.moderation_status === filter),
@@ -65,7 +66,10 @@ export function ReputationDashboard() {
   const selectedBusiness = data?.businesses.find((business) => business.id === selectedBusinessId);
 
   async function reload() {
+    setPageError("");
+    setError("");
     const result = await loadReputationDashboard();
+    setNeedsAuth(false);
     setData(result.data);
     setUserName(result.userName);
     if (!result.data.businesses.some((business) => business.id === selectedBusinessId)) {
@@ -73,9 +77,24 @@ export function ReputationDashboard() {
     }
   }
 
+  async function handleSignedIn() {
+    try {
+      await reload();
+    } catch (cause) {
+      if (cause instanceof AuthenticationRequiredError) {
+        setNeedsAuth(true);
+        return;
+      }
+      console.error("Could not load reputation dashboard after login.", cause);
+      setNeedsAuth(false);
+      setPageError("No pudimos cargar tus opiniones. Intentá nuevamente más tarde.");
+    }
+  }
+
   function showActionError(cause: unknown, fallback: string) {
     if (cause instanceof AuthenticationRequiredError) {
-      router.replace("/reputacion/login");
+      setData(null);
+      setNeedsAuth(true);
       return;
     }
     setError(cause instanceof Error ? cause.message : fallback);
@@ -159,6 +178,18 @@ export function ReputationDashboard() {
   if (loading) {
     return <DashboardState title="Cargando opiniones" message="Estamos preparando tu panel de Reputación Online." />;
   }
+  if (needsAuth) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-surface px-5 py-10">
+        <section className="w-full max-w-md rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-9">
+          <Link href="/" className="text-sm font-semibold text-muted hover:text-ink">Beemo</Link>
+          <h1 className="mt-7 font-display text-3xl font-semibold tracking-[-0.04em]">Reputación Online</h1>
+          <p className="mt-3 text-sm leading-6 text-muted">Ingresá con tu cuenta para administrar las opiniones de tus negocios.</p>
+          <SignInForm onSuccess={handleSignedIn} />
+        </section>
+      </main>
+    );
+  }
   if (pageError || !data) {
     return (
       <DashboardState
@@ -190,7 +221,8 @@ export function ReputationDashboard() {
               try {
                 const response = await fetchPlatformApi("/v1/auth/logout", { method: "POST" });
                 if (!response.ok) throw new Error("No pudimos cerrar la sesión.");
-                router.replace("/");
+                setData(null);
+                setNeedsAuth(true);
               } catch (cause) {
                 showActionError(cause, "No pudimos cerrar la sesión.");
               }
